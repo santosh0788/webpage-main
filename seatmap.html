@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seat Selection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#eef2f7;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  width:950px;
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  display:flex;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.left{
+  flex:1.2;
+  padding:35px;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+}
+
+.left h1{
+  font-size:34px;
+  margin-bottom:10px;
+}
+
+.left p{
+  color:#cbd5e1;
+  margin-bottom:30px;
+}
+
+.airplane{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:25px;
+}
+
+.seat-layout{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.row{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+.gap{
+  width:35px;
+}
+
+.seat{
+  width:55px;
+  height:55px;
+  border-radius:12px;
+  background:#e2e8f0;
+  color:#111827;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.seat:hover{
+  background:#38bdf8;
+  color:white;
+}
+
+.selected{
+  background:#2563eb;
+  color:white;
+}
+
+.booked{
+  background:#94a3b8;
+  color:white;
+  cursor:not-allowed;
+}
+
+.right{
+  flex:1;
+  padding:35px;
+  background:#f8fafc;
+}
+
+.title{
+  font-size:30px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+.info-box{
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom:25px;
+}
+
+.info{
+  display:flex;
+  justify-content:space-between;
+  margin:18px 0;
+}
+
+.label{
+  color:gray;
+}
+
+.value{
+  font-weight:600;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  margin:12px 0;
+  gap:10px;
+}
+
+.box{
+  width:20px;
+  height:20px;
+  border-radius:5px;
+}
+
+.available{
+  background:#e2e8f0;
+}
+
+.selected-box{
+  background:#2563eb;
+}
+
+.booked-box{
+  background:#94a3b8;
+}
+
+.selected-seat{
+  margin-top:20px;
+  text-align:center;
+  color:#2563eb;
+  font-weight:600;
+}
+
+.passengers{
+  margin-top:15px;
+  text-align:center;
+  font-weight:600;
+}
+
+.btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  background:#16a34a;
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1>Select Your Seat ✈️</h1>
+
+<p>Choose seats for all passengers.</p>
+
+<div class="airplane">🛫</div>
+
+<div class="seat-layout">
+
+<div class="row">
+<div class="seat">1A</div>
+<div class="seat">1B</div>
+
+<div class="gap"></div>
+
+<div class="seat booked">1C</div>
+<div class="seat">1D</div>
+</div>
+
+<div class="row">
+<div class="seat">2A</div>
+<div class="seat">2B</div>
+
+<div class="gap"></div>
+
+<div class="seat">2C</div>
+<div class="seat booked">2D</div>
+</div>
+
+<div class="row">
+<div class="seat">3A</div>
+<div class="seat">3B</div>
+
+<div class="gap"></div>
+
+<div class="seat">3C</div>
+<div class="seat">3D</div>
+</div>
+
+<div class="row">
+<div class="seat">4A</div>
+<div class="seat">4B</div>
+
+<div class="gap"></div>
+
+<div class="seat">4C</div>
+<div class="seat">4D</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="title">Booking Summary</div>
+
+<div class="info-box">
+
+<div class="info">
+<span class="label">Flight</span>
+<span class="value" id="flight"></span>
+</div>
+
+<div class="info">
+<span class="label">Route</span>
+<span class="value" id="route"></span>
+</div>
+
+<div class="info">
+<span class="label">Time</span>
+<span class="value" id="time"></span>
+</div>
+
+<div class="info">
+<span class="label">Price</span>
+<span class="value" id="price"></span>
+</div>
+
+</div>
+
+<div class="legend-item">
+<div class="box available"></div>
+Available
+</div>
+
+<div class="legend-item">
+<div class="box selected-box"></div>
+Selected
+</div>
+
+<div class="legend-item">
+<div class="box booked-box"></div>
+Booked
+</div>
+
+<div class="selected-seat" id="selectedSeat">
+No Seats Selected
+</div>
+
+<div class="passengers" id="passengerCount">
+Passengers: 0
+</div>
+
+<button class="btn" onclick="continueBooking()">
+Continue Booking
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("flight").innerText =
+params.get("flight");
+
+document.getElementById("route").innerText =
+params.get("from") + " → " + params.get("to");
+
+document.getElementById("time").innerText =
+params.get("time");
+
+document.getElementById("price").innerText =
+"$" + params.get("price");
+
+let selectedSeats = [];
+
+document.querySelectorAll(".seat").forEach(seat=>{
+
+if(!seat.classList.contains("booked")){
+
+seat.addEventListener("click", ()=>{
+
+const seatNo = seat.innerText;
+
+if(seat.classList.contains("selected")){
+
+seat.classList.remove("selected");
+
+selectedSeats =
+selectedSeats.filter(s => s !== seatNo);
+
+}
+
+else{
+
+seat.classList.add("selected");
+
+selectedSeats.push(seatNo);
+
+}
+
+if(selectedSeats.length > 0){
+
+document.getElementById("selectedSeat").innerText =
+"Selected Seats: " + selectedSeats.join(", ");
+
+}
+
+else{
+
+document.getElementById("selectedSeat").innerText =
+"No Seats Selected";
+
+}
+
+document.getElementById("passengerCount").innerText =
+"Passengers: " + selectedSeats.length;
+
+});
+
+}
+
+});
+
+function continueBooking(){
+
+if(selectedSeats.length === 0){
+
+alert("Please select seats");
+
+return;
+
+}
+
+let passengerNames = [];
+
+for(let i = 0; i < selectedSeats.length; i++){
+
+const name = prompt(
+"Enter Passenger " + (i + 1) + " Name"
+);
+
+if(!name){
+
+alert("Passenger name required");
+
+return;
+
+}
+
+passengerNames.push(name);
+
+}
+
+params.set("seat", selectedSeats.join(", "));
+
+params.set("passengers", selectedSeats.length);
+
+params.set(
+"names",
+passengerNames.join("|")
+);
+
+window.location.href =
+"mybooking.html?" + params.toString();
+
+}
+
+</script>
+
+</body>
+</html>
